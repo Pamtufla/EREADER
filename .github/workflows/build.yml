@@ -23,9 +23,13 @@ jobs:
           gradle-version: 8.9
 
       - name: Diagnosticar dependencias antiguas
+        continue-on-error: true
         run: |
-          gradle :app:dependencyInsight --configuration debugRuntimeClasspath --dependency support-compat
-          gradle :app:dependencyInsight --configuration debugRuntimeClasspath --dependency support-media-compat
+          echo "===== SUPPORT COMPAT ====="
+          gradle :app:dependencyInsight --configuration debugRuntimeClasspath --dependency com.android.support:support-compat --console=plain || true
+
+          echo "===== SUPPORT MEDIA COMPAT ====="
+          gradle :app:dependencyInsight --configuration debugRuntimeClasspath --dependency com.android.support:support-media-compat --console=plain || true
 
       - name: Pruebas unitarias y APK debug
         run: gradle testDebugUnitTest assembleDebug --no-daemon
