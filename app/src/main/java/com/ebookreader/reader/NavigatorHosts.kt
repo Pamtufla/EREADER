@@ -10,7 +10,7 @@ import androidx.fragment.app.FragmentActivity
 import androidx.compose.foundation.layout.fillMaxSize
 import com.ebookreader.databinding.EpubNavigatorHostBinding
 import com.ebookreader.databinding.PdfNavigatorHostBinding
-import org.readium.adapters.pdfium.navigator.PdfiumEngineProvider
+import org.readium.adapter.pdfium.navigator.PdfiumEngineProvider
 import org.readium.r2.navigator.Navigator
 import org.readium.r2.navigator.epub.EpubNavigatorFactory
 import org.readium.r2.navigator.pdf.PdfNavigatorFactory
