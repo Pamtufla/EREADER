@@ -20,6 +20,11 @@ jobs:
         with:
           gradle-version: 8.9
 
+      - name: Diagnóstico de dependencias de soporte
+        run: |
+          gradle :app:dependencyInsight --configuration debugRuntimeClasspath --dependency com.android.support:support-compat
+          gradle :app:dependencyInsight --configuration debugRuntimeClasspath --dependency com.android.support:support-media-compat
+
       - name: Pruebas unitarias y APK debug
         run: gradle testDebugUnitTest assembleDebug --no-daemon
 
