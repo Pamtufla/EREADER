@@ -80,13 +80,11 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.1.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 
-    // Motor de lectura. 3.0.3 es la última versión que compila con Kotlin 2.0 / AGP 8.7 / compileSdk 35;
-    // las 3.1+ exigen Kotlin 2.1+ y compileSdk 36+ (3.4: Kotlin 2.4, Gradle 9.7, compileSdk 37).
-    implementation("org.readium.kotlin-toolkit:readium-shared:3.0.3")
-    implementation("org.readium.kotlin-toolkit:readium-streamer:3.0.3")
-    implementation("org.readium.kotlin-toolkit:readium-navigator:3.0.3")
-    implementation("org.readium.kotlin-toolkit:readium-adapter-pdfium-document:3.0.3")
-    implementation("org.readium.kotlin-toolkit:readium-adapter-pdfium-navigator:3.0.3")
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
-    testImplementation("junit:junit:4.13.2")
+    // Motor de lectura Readium 3.1.1
+    implementation("org.readium.kotlin-toolkit:readium-shared:3.1.1")
+    implementation("org.readium.kotlin-toolkit:readium-streamer:3.1.1")
+    implementation("org.readium.kotlin-toolkit:readium-navigator:3.1.1")
+    implementation("org.readium.kotlin-toolkit:readium-adapter-pdfium-document:3.1.1")
+    implementation("org.readium.kotlin-toolkit:readium-adapter-pdfium-navigator:3.1.1")
+
 }
