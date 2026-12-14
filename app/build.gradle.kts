@@ -85,8 +85,12 @@ dependencies {
     implementation("org.readium.kotlin-toolkit:readium-shared:3.0.3")
     implementation("org.readium.kotlin-toolkit:readium-streamer:3.0.3")
     implementation("org.readium.kotlin-toolkit:readium-navigator:3.0.3")
-    implementation("org.readium.kotlin-toolkit:readium-adapter-pdfium-document:3.0.3")
-    implementation("org.readium.kotlin-toolkit:readium-adapter-pdfium-navigator:3.0.3")
+    implementation("org.readium.kotlin-toolkit:readium-adapter-pdfium-document:3.0.3") {
+        exclude(group = "com.android.support", module = "support-v4")
+    }
+    implementation("org.readium.kotlin-toolkit:readium-adapter-pdfium-navigator:3.0.3") {
+        exclude(group = "com.android.support", module = "support-v4")
+    }
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
     testImplementation("junit:junit:4.13.2")
 }
