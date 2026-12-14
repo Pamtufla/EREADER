@@ -1,0 +1,41 @@
+package com.ebookreader.domain.repository
+
+import com.ebookreader.domain.model.Book
+import com.ebookreader.domain.model.GlobalPreferences
+import com.ebookreader.domain.model.ImportResult
+import com.ebookreader.domain.model.LibraryViewMode
+import com.ebookreader.domain.model.ReadingProgress
+import com.ebookreader.domain.model.RelinkResult
+import com.ebookreader.domain.model.SortField
+import com.ebookreader.domain.model.ThemeChoice
+import kotlinx.coroutines.flow.Flow
+
+/** Las URIs viajan como String para que el dominio no dependa de Android. */
+interface BookRepository {
+    fun observeBooks(): Flow<List<Book>>
+    fun observeBook(id: Long): Flow<Book?>
+    suspend fun refreshAvailability()
+    suspend fun import(uri: String): ImportResult
+    suspend fun relink(bookId: Long, uri: String): RelinkResult
+    suspend fun setFavorite(id: Long, value: Boolean)
+    suspend fun setFinished(id: Long, value: Boolean)
+    suspend fun resetProgress(id: Long)
+    suspend fun markOpened(id: Long)
+    suspend fun getBook(id: Long): Book?
+    suspend fun getProgress(bookId: Long): ReadingProgress?
+    suspend fun saveProgress(bookId: Long, locatorJson: String, progression: Float, position: Int?)
+    suspend fun saveMetadata(bookId: Long, title: String?, author: String?, publisher: String?, coverPng: ByteArray?)
+
+    /** Quita el registro de la biblioteca. Nunca borra el archivo original. */
+    suspend fun remove(id: Long)
+}
+
+interface PreferencesRepository {
+    val preferences: Flow<GlobalPreferences>
+    suspend fun setTheme(value: ThemeChoice)
+    suspend fun setReduceAnimations(value: Boolean)
+    suspend fun setLibraryView(value: LibraryViewMode)
+    suspend fun setSort(field: SortField, ascending: Boolean)
+    suspend fun setReaderFontScale(value: Double)
+    suspend fun setReaderScroll(value: Boolean)
+}
