@@ -1,3 +1,4 @@
+
 name: Build APK
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -19,11 +21,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-    - name: Diagnosticar dependencias antiguas
-      run: |
-        gradle :app:dependencyInsight --configuration debugRuntimeClasspath --dependency support-compat
-        gradle :app:dependencyInsight --configuration debugRuntimeClasspath --dependency support-media-compat
-      
+
+      - name: Diagnosticar dependencias antiguas
+        run: |
+          gradle :app:dependencyInsight --configuration debugRuntimeClasspath --dependency support-compat
+          gradle :app:dependencyInsight --configuration debugRuntimeClasspath --dependency support-media-compat
+
       - name: Pruebas unitarias y APK debug
         run: gradle testDebugUnitTest assembleDebug --no-daemon
 
