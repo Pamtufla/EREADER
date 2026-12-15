@@ -1,5 +1,0 @@
-<resources>
-    <style name="Theme.Ebook" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">#F8F7F4</item>
-    </style>
-</resources>
